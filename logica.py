@@ -2,44 +2,39 @@ from math import atan2, degrees, radians, cos, sin, pow, sqrt
 
 g = 9.8
 
-
-
+# altura en la caída libre
 def mono_caida_libre(h, t):
     return h - 1/2 * g * pow(t, 2)
 
+# componente x de la bala
 def compx_bala(v0, ang, t):
     return v0 * cos(radians(ang)) * t
 
+# componente y de la bala en función de la altura
 def compy_bala(v0, ang, t):
     return v0 * sin(radians(ang)) * t - 1/2 * (g * pow(t, 2))
 
-
-def angulo_hacia_mono(x_disparo, y_disparo, x_mono, y_mono):
+# arcotangente para calcular el angulo de disparo
+def angulo_disparo(x_disparo, y_disparo, x_mono, y_mono):
     return degrees(atan2(y_mono - y_disparo, x_mono - x_disparo))
-
 
 def distancia_entre_puntos(x1, y1, x2, y2):
     return sqrt(pow(x2 - x1, 2) + pow(y2 - y1, 2))
 
-
 def tiempo_de_impacto(x_disparo, y_disparo, x_mono, y_mono, v0):
     return distancia_entre_puntos(x_disparo, y_disparo, x_mono, y_mono) / v0
-
 
 def posicion_mono_inicial(x_mono, y_mono):
     return x_mono, y_mono
 
-
 def posicion_mono_en_tiempo(x_mono, y_mono, t):
     return x_mono, mono_caida_libre(y_mono, t)
-
 
 def posicion_bala_en_tiempo(x_disparo, y_disparo, v0, ang, t):
     return x_disparo + compx_bala(v0, ang, t), y_disparo + compy_bala(v0, ang, t)
 
-
 def simular_disparo(x_disparo, y_disparo, x_mono, y_mono, v0):
-    ang = angulo_hacia_mono(x_disparo, y_disparo, x_mono, y_mono)
+    ang = angulo_disparo(x_disparo, y_disparo, x_mono, y_mono)
     t = tiempo_de_impacto(x_disparo, y_disparo, x_mono, y_mono, v0)
     bala_x, bala_y = posicion_bala_en_tiempo(x_disparo, y_disparo, v0, ang, t)
     mono_x, mono_y = posicion_mono_en_tiempo(x_mono, y_mono, t)
@@ -51,7 +46,6 @@ def simular_disparo(x_disparo, y_disparo, x_mono, y_mono, v0):
         "mono": (mono_x, mono_y),
     }
 
-
 def pedir_numero(mensaje):
     while True:
         try:
@@ -59,8 +53,7 @@ def pedir_numero(mensaje):
         except ValueError:
             print("Ingresa un numero valido.")
 
-
-def ejecutar():
+def main():
     print("Simulacion del disparo al mono")
     x_disparo = pedir_numero("Posicion X del disparo: ")
     y_disparo = pedir_numero("Posicion Y del disparo: ")
@@ -83,6 +76,5 @@ def ejecutar():
         f"Posicion del mono al impacto: ({resultado['mono'][0]:.2f}, {resultado['mono'][1]:.2f})"
     )
 
-
 if __name__ == "__main__":
-    ejecutar()
+    main()
