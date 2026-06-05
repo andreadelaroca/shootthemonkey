@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Simulador Shoot the Monkey</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel controls-panel" aria-labelledby="titulo">
+        <div>
+          <p class="course-label">Física aplicada</p>
+          <h1 id="titulo">Shoot the Monkey</h1>
+          <p class="intro">
+            Simulación visual del disparo que apunta a la posición inicial del mono.
+          </p>
+        </div>
+
+        <form id="simulation-form" class="form-grid">
+          <label>
+            X disparo
+            <input type="number" step="any" name="x_disparo" value="0" required>
+          </label>
+          <label>
+            Y disparo
+            <input type="number" step="any" name="y_disparo" value="0" required>
+          </label>
+          <label>
+            X mono
+            <input type="number" step="any" name="x_mono" value="10" required>
+          </label>
+          <label>
+            Y mono
+            <input type="number" step="any" name="y_mono" value="5" required>
+          </label>
+          <label class="wide">
+            Velocidad inicial
+            <input type="number" step="any" name="v0" value="20" min="0.01" required>
+          </label>
+          <button type="submit" class="primary-action">Simular</button>
+        </form>
+
+        <p id="message" class="message" role="status"></p>
+
+        <dl class="result-grid" aria-label="Resultados">
+          <div>
+            <dt>Ángulo</dt>
+            <dd id="angle-value">--</dd>
+          </div>
+          <div>
+            <dt>Tiempo</dt>
+            <dd id="time-value">--</dd>
+          </div>
+          <div>
+            <dt>Bala</dt>
+            <dd id="bullet-value">--</dd>
+          </div>
+          <div>
+            <dt>Mono</dt>
+            <dd id="monkey-value">--</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="panel canvas-panel" aria-label="Visualización de la simulación">
+        <canvas id="simulation-canvas" width="960" height="600"></canvas>
+        <div class="canvas-actions">
+          <button type="button" id="play-button">Reproducir</button>
+          <span id="frame-label">t = 0.00 s</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
